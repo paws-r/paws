@@ -118,12 +118,13 @@ jobs:
         shell: bash
 
       - name: Install covr
+        if: ${{ matrix.config.os == 'ubuntu-latest' && matrix.config.R == 'latest' }}
         run: |
           install.packages('covr')
         shell: Rscript {0}
 
       - name: Get code coverage
-        if: ${{ !(matrix.config.os == 'windows-latest' && matrix.config.R == 'oldrel-4') }}
+        if: ${{ matrix.config.os == 'ubuntu-latest' && matrix.config.R == 'latest' }}
         run: |
           Rscript script/codecov.R paws.common make.paws
         shell: bash
