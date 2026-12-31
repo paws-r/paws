@@ -10,3 +10,4 @@ cache
 *.so
 .httr-oauth
 .quarto
+plans/

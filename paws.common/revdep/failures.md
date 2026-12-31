@@ -1,127 +1,251 @@
-# odbc (1.7.2)
+# CopernicusMarine ()
 
-* GitHub: <https://github.com/r-dbi/odbc>
-* Email: <mailto:hadley@posit.co>
-* GitHub mirror: <https://github.com/cran/odbc>
+* GitHub: <https://github.com/paws-r/paws>
+* Email: <mailto:dyfan.r.jones@gmail.com>
 
-Run `revdepcheck::revdep_details(, "odbc")` for more info
+Run `revdepcheck::revdep_details(, "CopernicusMarine")` for more info
 
-## In both
-
-*   checking whether package ‘odbc’ can be installed ... ERROR
-     ```
-     Installation failed.
-     See ‘/Users/Dyfan.Jones/Library/CloudStorage/OneDrive-TheVeryGroup/Documents/Packages/paws-dev/paws.common/revdep/checks.noindex/odbc/new/odbc.Rcheck/00install.out’ for details.
-     ```
-
-## Installation
+## Error before installation
 
 ### Devel
 
 ```
-* installing *source* package ‘odbc’ ...
-** this is package ‘odbc’ version ‘1.7.2’
-** package ‘odbc’ successfully unpacked and MD5 sums checked
-** using staged installation
-Found pkg-config cflags and libs!
-PKG_CFLAGS=-I/opt/homebrew/opt/unixodbc/include
-PKG_LIBS=-L/opt/homebrew/lib -lodbc
-<stdin>:1:10: fatal error: 'sql.h' file not found
-    1 | #include <sql.h>
-      |          ^~~~~~~
-...
- * deb: unixodbc-dev (Debian, Ubuntu, etc)
- * rpm: unixODBC-devel (Fedora, CentOS, RHEL)
- * csw: unixodbc_dev (Solaris)
- * pacman: unixodbc (Archlinux, Manjaro, etc)
- * brew: unixodbc (Mac OSX)
-To use a custom odbc set INCLUDE_DIR and LIB_DIR and PKG_LIBS manually via:
-R CMD INSTALL --configure-vars='INCLUDE_DIR=... LIB_DIR=... PKG_LIBS=...'
---------------------------------------------------------------------
-ERROR: configuration failed for package ‘odbc’
-* removing ‘/Users/Dyfan.Jones/Library/CloudStorage/OneDrive-TheVeryGroup/Documents/Packages/paws-dev/paws.common/revdep/checks.noindex/odbc/new/odbc.Rcheck/odbc’
+
+
+
+Error in (function (libdir, packages, quiet, repos)  : 
+  all(packages %in% rownames(installed.packages(libdir[1]))) is not TRUE
+In addition: There were 18 warnings (use warnings() to see them)
 
 
 ```
 ### CRAN
 
 ```
-* installing *source* package ‘odbc’ ...
-** this is package ‘odbc’ version ‘1.7.2’
-** package ‘odbc’ successfully unpacked and MD5 sums checked
-** using staged installation
-Found pkg-config cflags and libs!
-PKG_CFLAGS=-I/opt/homebrew/opt/unixodbc/include
-PKG_LIBS=-L/opt/homebrew/lib -lodbc
-<stdin>:1:10: fatal error: 'sql.h' file not found
-    1 | #include <sql.h>
-      |          ^~~~~~~
-...
- * deb: unixodbc-dev (Debian, Ubuntu, etc)
- * rpm: unixODBC-devel (Fedora, CentOS, RHEL)
- * csw: unixodbc_dev (Solaris)
- * pacman: unixodbc (Archlinux, Manjaro, etc)
- * brew: unixodbc (Mac OSX)
-To use a custom odbc set INCLUDE_DIR and LIB_DIR and PKG_LIBS manually via:
-R CMD INSTALL --configure-vars='INCLUDE_DIR=... LIB_DIR=... PKG_LIBS=...'
---------------------------------------------------------------------
-ERROR: configuration failed for package ‘odbc’
-* removing ‘/Users/Dyfan.Jones/Library/CloudStorage/OneDrive-TheVeryGroup/Documents/Packages/paws-dev/paws.common/revdep/checks.noindex/odbc/old/odbc.Rcheck/odbc’
+
+
+
+Error in (function (libdir, packages, quiet, repos)  : 
+  all(packages %in% rownames(installed.packages(libdir[1]))) is not TRUE
+In addition: There were 18 warnings (use warnings() to see them)
 
 
 ```
-# paws.analytics (0.10.0)
+# crew.aws.batch (0.1.0)
+
+* GitHub: <https://github.com/wlandau/crew.aws.batch>
+* Email: <mailto:will.landau.oss@gmail.com>
+* GitHub mirror: <https://github.com/cran/crew.aws.batch>
+
+Run `revdepcheck::revdep_details(, "crew.aws.batch")` for more info
+
+## Error before installation
+
+### Devel
+
+```
+* using log directory ‘/home/dyfan/Documents/Packages/paws-dev/paws.common/revdep/checks/crew.aws.batch/new/crew.aws.batch.Rcheck’
+* using R version 4.6.0 (2026-04-24)
+* using platform: x86_64-pc-linux-gnu
+* R was compiled by
+    gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+    GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+* running under: Ubuntu 26.04.1 LTS
+* using session charset: UTF-8
+* current time: 2026-12-08 20:10:53 UTC
+* using options ‘--no-manual --no-build-vignettes’
+...
+* checking examples ... OK
+* checking for unstated dependencies in ‘tests’ ... OK
+* checking tests ...
+  Running ‘testthat.R’
+ OK
+* DONE
+
+Status: OK
+
+
+
+
+
+
+
+```
+### CRAN
+
+```
+
+
+
+
+
+
+```
+# noctua ()
 
 * GitHub: <https://github.com/paws-r/paws>
 * Email: <mailto:dyfan.r.jones@gmail.com>
-* GitHub mirror: <https://github.com/cran/paws.analytics>
 
-Run `revdepcheck::revdep_details(, "paws.analytics")` for more info
+Run `revdepcheck::revdep_details(, "noctua")` for more info
 
-## In both
+## Error before installation
 
-*   R CMD check timed out
+### Devel
+
+```
 
 
-# sixtyfour (0.2.4)
 
-* GitHub: <https://github.com/getwilds/sixtyfour>
-* Email: <mailto:sachamber@fredhutch.org>
-* GitHub mirror: <https://github.com/cran/sixtyfour>
+
+
+
+```
+### CRAN
+
+```
+* using log directory ‘/home/dyfan/Documents/Packages/paws-dev/paws.common/revdep/checks/noctua/old/noctua.Rcheck’
+* using R version 4.6.0 (2026-04-24)
+* using platform: x86_64-pc-linux-gnu
+* R was compiled by
+    gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+    GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+* running under: Ubuntu 26.04.1 LTS
+* using session charset: UTF-8
+* current time: 2026-12-08 20:29:45 UTC
+* using options ‘--no-manual --no-build-vignettes’
+...
+  ‘convert_and_save_cost.Rmd’ using ‘UTF-8’... OK
+  ‘getting_started.Rmd’ using ‘UTF-8’... OK
+  ‘how_to_retry.Rmd’ using ‘UTF-8’... OK
+ OK
+* checking re-building of vignette outputs ... SKIPPED
+* DONE
+
+Status: OK
+
+
+
+
+
+
+
+```
+# ragnar ()
+
+* GitHub: <https://github.com/paws-r/paws>
+* Email: <mailto:dyfan.r.jones@gmail.com>
+
+Run `revdepcheck::revdep_details(, "ragnar")` for more info
+
+## Error before installation
+
+### Devel
+
+```
+
+
+
+
+
+
+```
+### CRAN
+
+```
+
+
+
+
+
+
+```
+# sixtyfour ()
+
+* GitHub: <https://github.com/paws-r/paws>
+* Email: <mailto:dyfan.r.jones@gmail.com>
 
 Run `revdepcheck::revdep_details(, "sixtyfour")` for more info
 
-## In both
+## Error before installation
 
-*   checking examples ... ERROR
-     ```
-     Running examples in ‘sixtyfour-Ex.R’ failed
-     The error most likely occurred in:
-     
-     > ### Name: aws_bucket_create
-     > ### Title: Create an S3 bucket
-     > ### Aliases: aws_bucket_create
-     > 
-     > ### ** Examples
-     > 
-     > ## Don't show: 
-     > if (aws_has_creds()) withAutoprint({ # examplesIf
-     + ## End(Don't show)
-     + bucket2 <- random_bucket()
-     + aws_bucket_create(bucket2)
-     + 
-     + # cleanup
-     + six_bucket_delete(bucket2, force = TRUE)
-     + ## Don't show: 
-     + }) # examplesIf
-     > bucket2 <- random_bucket()
-     > aws_bucket_create(bucket2)
-     Error in env_var("AWS_REGION") : 
-       Environment variable 'AWS_REGION' not found
-     Calls: withAutoprint ... aws_bucket_create -> <Anonymous> -> <Anonymous> -> env_var
-     Execution halted
-     ```
+### Devel
 
-*   R CMD check timed out
+```
 
 
+
+Error in (function (libdir, packages, quiet, repos)  : 
+  all(packages %in% rownames(installed.packages(libdir[1]))) is not TRUE
+In addition: Warning messages:
+1: In utils::install.packages(pkgs = pkgs, lib = lib, repos = myrepos,  :
+  installation of package ‘RMariaDB’ had non-zero exit status
+2: In utils::install.packages(pkgs = pkgs, lib = lib, repos = myrepos,  :
+  installation of package ‘RMariaDB’ had non-zero exit status
+3: In utils::install.packages(pkgs = pkgs, lib = lib, repos = myrepos,  :
+  installation of package ‘RPostgres’ had non-zero exit status
+4: In utils::install.packages(pkgs = pkgs, lib = lib, repos = myrepos,  :
+  installation of package ‘RPostgres’ had non-zero exit status
+
+
+```
+### CRAN
+
+```
+
+
+
+Error in (function (libdir, packages, quiet, repos)  : 
+  all(packages %in% rownames(installed.packages(libdir[1]))) is not TRUE
+In addition: Warning messages:
+1: In utils::install.packages(pkgs = pkgs, lib = lib, repos = myrepos,  :
+  installation of package ‘RMariaDB’ had non-zero exit status
+2: In utils::install.packages(pkgs = pkgs, lib = lib, repos = myrepos,  :
+  installation of package ‘RMariaDB’ had non-zero exit status
+3: In utils::install.packages(pkgs = pkgs, lib = lib, repos = myrepos,  :
+  installation of package ‘RPostgres’ had non-zero exit status
+4: In utils::install.packages(pkgs = pkgs, lib = lib, repos = myrepos,  :
+  installation of package ‘RPostgres’ had non-zero exit status
+
+
+```
+# targets ()
+
+* GitHub: <https://github.com/paws-r/paws>
+* Email: <mailto:dyfan.r.jones@gmail.com>
+
+Run `revdepcheck::revdep_details(, "targets")` for more info
+
+## Error before installation
+
+### Devel
+
+```
+
+
+
+Error in (function (libdir, packages, quiet, repos)  : 
+  all(packages %in% rownames(installed.packages(libdir[1]))) is not TRUE
+In addition: Warning messages:
+1: In utils::install.packages(pkgs = pkgs, lib = lib, repos = myrepos,  :
+  installation of package ‘tarchetypes’ had non-zero exit status
+2: In utils::install.packages(pkgs = pkgs, lib = lib, repos = myrepos,  :
+  installation of package ‘tarchetypes’ had non-zero exit status
+
+
+```
+### CRAN
+
+```
+
+
+
+Error in (function (libdir, packages, quiet, repos)  : 
+  all(packages %in% rownames(installed.packages(libdir[1]))) is not TRUE
+In addition: Warning messages:
+1: In utils::install.packages(pkgs = pkgs, lib = lib, repos = myrepos,  :
+  installation of package ‘tarchetypes’ had non-zero exit status
+2: In utils::install.packages(pkgs = pkgs, lib = lib, repos = myrepos,  :
+  installation of package ‘tarchetypes’ had non-zero exit status
+
+
+```

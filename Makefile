@@ -17,7 +17,7 @@ ifndef R_USER
 endif
 export R_USER
 
-.PHONY: help build install common codegen unit integration deps update-deps
+.PHONY: help build install common codegen unit integration revdep deps update-deps
 
 help:
 	@echo "  build              build the AWS SDK package"
@@ -28,6 +28,7 @@ help:
 	@echo "  check              run R CMD check on packages"
 	@echo "  unit               run unit tests for common and codegen"
 	@echo "  integration        run integration tests for the AWS SDK"
+	@echo "  revdep             run reverse dependency checks for common"
 	@echo "  clean              clear the build cache"
 	@echo "  deps               get project dependencies"
 	@echo "  update-deps        update project dependencies"
@@ -70,6 +71,10 @@ integration:
 		echo "- $$(basename $$package)"; \
 		Rscript -e "options('testthat.summary.max_reports' = 1e6); devtools::test('$$package', reporter = 'summary')"; \
 	done;
+
+revdep:
+	@echo "run reverse dependency checks"
+	@Rscript ./script/revdep.R paws.common
 
 common:
 	@echo "build and install common functions"
