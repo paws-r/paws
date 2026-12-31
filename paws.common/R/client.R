@@ -33,7 +33,7 @@ Config <- struct(
   ec2_metadata_disable_timeout_override = FALSE,
   use_dual_stack = FALSE,
   sleep_delay = NULL,
-  disable_rest_protocol_uri_cleaning = FALSE,
+  disable_rest_protocol_uri_cleaning = NULL,
   sts_regional_endpoint = "",
   signature_version = "",
   partition_name = ""

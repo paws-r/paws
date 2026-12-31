@@ -12,6 +12,7 @@
 * add `multipart_upload_file()` and `multipart_download_file()`, the engines behind parallel S3 `upload_file()`/`download_file()`: large files are transferred as multipart uploads or byte ranges, with up to `max_concurrency` requests in flight on a `curl` pool. Failed uploads are aborted and failed downloads never leave a partial file.
 * skip the SHA256 hash of the body when signing S3 requests over HTTPS that already carry a checksum header (`x-amz-checksum-*` or `Content-MD5`), signing with `UNSIGNED-PAYLOAD` as boto3 does; this removes a full pass over the body on every `put_object`/`upload_part`. Set `s3_payload_signing_enabled = TRUE` in the service config to always sign the body.
 * add support for checksum algorithm `CRC64NVME` through `awscrt`
+* fix S3 requests collapsing `//` in object keys, so that key `a//b` was sent as `a/b`, a different object. Keys are now sent as given, matching boto3. **Code that adds an extra `/` to a key by accident (e.g. `paste0("folder/", "/file")`) will now read and write a different key than before**; set `disable_rest_protocol_uri_cleaning = FALSE` in the service config to restore the previous behaviour. Other services are unchanged (#1028).
 
 # paws.common 0.9.0
 * add support for S3 outposts and S3 Object Lambda access point ARNs, resolving the correct endpoint host, signing service name, and signing region for each ARN type.

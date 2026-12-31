@@ -12,6 +12,13 @@ rest_build <- function(request) {
 rest_build_location_elements <- function(request, values, build_get_query) {
   query <- parse_query_string(request$http_request$url$raw_query)
 
+  # `//` is significant in an S3 key, so only the path template is cleaned, before
+  # the key is added to it. It can have a `//` of its own, from an endpoint with a
+  # trailing slash or from an access point ARN having no bucket in the path.
+  if (is_s3_request(request)) {
+    request$http_request$url <- clean_path(request$http_request$url)
+  }
+
   request$http_request$url$raw_path <- request$http_request$url$path
 
   values <- values[lengths(values) > 0]
@@ -49,7 +56,7 @@ rest_build_location_elements <- function(request, values, build_get_query) {
   }
 
   request$http_request$url$raw_query <- build_query_string(query)
-  if (!request$config$disable_rest_protocol_uri_cleaning) {
+  if (should_clean_path(request)) {
     request$http_request$url <- clean_path(request$http_request$url)
   }
 
@@ -224,6 +231,22 @@ rest_unmarshal_header_map <- function(values, prefix, type) {
 }
 
 #-------------------------------------------------------------------------------
+
+is_s3_request <- function(request) {
+  return(identical(request$client_info$service_name, "s3"))
+}
+
+# Whether to remove duplicate "/" characters from a request's path, including those
+# in the user's parameters. On by default except for S3, where `a//b` and `a/b` are
+# different keys. `disable_rest_protocol_uri_cleaning` overrides the default; when
+# unset it is NULL or, via the config struct, a zero-length vector.
+should_clean_path <- function(request) {
+  disable <- request$config$disable_rest_protocol_uri_cleaning
+  if (is_s3_request(request)) {
+    return(isFALSE(disable))
+  }
+  return(!isTRUE(disable))
+}
 
 # Return a URL with duplicate "/" characters removed.
 clean_path <- function(url) {
