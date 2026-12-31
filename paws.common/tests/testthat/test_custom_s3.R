@@ -788,3 +788,91 @@ test_that("check CopySource list missing params", {
     "CopySource list is missing required parameter: Key"
   )
 })
+
+################################################################################
+# `//` in object keys (#1028)
+
+# Build and sign a GetObject request with a real client config, return its URL.
+s3_key_url <- function(key, bucket = "mybucket", service_name = "s3", ...) {
+  cfgs <- list(
+    credentials = list(creds = list(access_key_id = "a", secret_access_key = "b")),
+    region = "us-east-1",
+    ...
+  )
+  metadata <- list(
+    service_name = service_name,
+    endpoints = .s3_endpoint(),
+    service_id = "S3",
+    api_version = "2006-03-01",
+    signing_name = "s3",
+    json_version = "",
+    target_prefix = ""
+  )
+  client <- new_service(
+    metadata,
+    new_handlers("restxml", "s3"),
+    set_config(list(), cfgs)$.internal$config
+  )
+  op <- new_operation("GetObject", "GET", "/{Bucket}/{Key+}", "", list())
+  shape <- Structure(
+    Bucket = Scalar(type = "string", .tags = list(location = "uri")),
+    Key = Scalar(type = "string", .tags = list(location = "uri"))
+  )
+  params <- populate(list(Bucket = bucket, Key = key), shape)
+  request <- sign(new_request(client, op, params, NULL))
+  # the path that is signed must be the path that is sent
+  url <- build_url(request$http_request$url)
+  expect_true(endsWith(url, get_uri_path(request$http_request$url)))
+  return(url)
+}
+
+s3_test_access_point <- "arn:aws:s3:us-east-1:123456789012:accesspoint/my-ap"
+
+test_that("S3 keys keep repeated, leading and trailing slashes", {
+  host <- "https://mybucket.s3.us-east-1.amazonaws.com/"
+  path_style <- "https://s3.us-east-1.amazonaws.com/mybucket/"
+  access_point <- "https://my-ap-123456789012.s3-accesspoint.us-east-1.amazonaws.com/"
+  for (key in c("a/b", "a//b", "/a", "//a", "a//", "a///b")) {
+    expect_equal(s3_key_url(key), paste0(host, key))
+    expect_equal(s3_key_url(key, s3_force_path_style = TRUE), paste0(path_style, key))
+    expect_equal(s3_key_url(key, s3_test_access_point), paste0(access_point, key))
+  }
+  expect_equal(s3_key_url("a b//c+d"), paste0(host, "a%20b//c%2Bd"))
+})
+
+test_that("S3 endpoint with a trailing slash doesn't add a slash to the path", {
+  for (disable in list(NULL, TRUE)) {
+    url <- function(key) {
+      s3_key_url(
+        key,
+        endpoint = "http://localhost:9000/",
+        s3_force_path_style = TRUE,
+        disable_rest_protocol_uri_cleaning = disable
+      )
+    }
+    expect_equal(url("a/b"), "http://localhost:9000/mybucket/a/b")
+    expect_equal(url("a//b"), "http://localhost:9000/mybucket/a//b")
+  }
+})
+
+test_that("disable_rest_protocol_uri_cleaning overrides the default", {
+  host <- "https://mybucket.s3.us-east-1.amazonaws.com/"
+  url <- function(key, disable, ...) {
+    s3_key_url(key, disable_rest_protocol_uri_cleaning = disable, ...)
+  }
+  expect_equal(url("a//b", FALSE), paste0(host, "a/b"))
+  expect_equal(url("/a", FALSE), paste0(host, "a"))
+  expect_equal(url("a//", FALSE), paste0(host, "a/"))
+  expect_equal(url("a//b", TRUE), paste0(host, "a//b"))
+  expect_equal(
+    url("a/b", TRUE, bucket = s3_test_access_point),
+    "https://my-ap-123456789012.s3-accesspoint.us-east-1.amazonaws.com/a/b"
+  )
+})
+
+test_that("services other than S3 still have repeated slashes removed by default", {
+  url <- function(...) s3_key_url("a//b", service_name = "other", ...)
+  expect_match(url(), "/a/b$")
+  expect_match(url(disable_rest_protocol_uri_cleaning = FALSE), "/a/b$")
+  expect_match(url(disable_rest_protocol_uri_cleaning = TRUE), "/a//b$")
+})
